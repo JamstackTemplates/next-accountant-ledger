@@ -1,0 +1,17 @@
+{
+  "templateId": "next-accountant-ledger",
+  "captures": [
+    {
+      "mode": "light",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 214046,
+      "sha256": "dbad06a69dde9d17597a856621c31bcdddb2abd0b1d7983235b21eac2a150480"
+    },
+    {
+      "mode": "dark",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 179927,
+      "sha256": "56016367b0504f0cbd716508f987972036d9c1a9dc76b508c988668980d518bb"
+    }
+  ]
+}

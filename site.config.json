@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Ledger & Lamp Accounting",
+  "description": "Fixed-fee accountants in York for sole traders, landlords and limited companies. Tax returns, bookkeeping, payroll and advice, plus a plain-English calendar of key UK tax dates.",
+  "domain": "next-accountant-ledger.jamstacks.net",
+  "timeZone": "Europe/London",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

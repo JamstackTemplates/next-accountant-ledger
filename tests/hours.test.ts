@@ -29,3 +29,27 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
+
+import { business } from '../content/business.ts';
+
+const practiceAt = (isoString: string) => openingLabel(business.hours, business.timeZone, new Date(isoString));
+
+test('practice opening hours for Friday 15:59/16:00, Monday 08:29/08:30, and DST transitions', () => {
+  // Friday 2026-11-20 (GMT): closes at 16:00
+  assert.equal(practiceAt('2026-11-20T15:59:00Z'), 'Open now · until 16:00');
+  assert.equal(practiceAt('2026-11-20T16:00:00Z'), 'Closed · opens Monday at 08:30');
+
+  // Monday 2026-11-23 (GMT): opens at 08:30
+  assert.equal(practiceAt('2026-11-23T08:29:00Z'), 'Closed · opens today at 08:30');
+  assert.equal(practiceAt('2026-11-23T08:30:00Z'), 'Open now · until 17:30');
+
+  // Autumn DST transition: Sunday 2026-10-25 clocks go back.
+  // Monday 2026-10-26 is GMT (UTC+0)
+  assert.equal(practiceAt('2026-10-26T08:29:00Z'), 'Closed · opens today at 08:30');
+  assert.equal(practiceAt('2026-10-26T08:30:00Z'), 'Open now · until 17:30');
+
+  // Spring DST transition: Sunday 2027-03-28 clocks go forward.
+  // Monday 2027-03-29 is BST (UTC+1), so 08:30 BST is 07:30 UTC
+  assert.equal(practiceAt('2027-03-29T07:29:00Z'), 'Closed · opens today at 08:30');
+  assert.equal(practiceAt('2027-03-29T07:30:00Z'), 'Open now · until 17:30');
+});

@@ -1,0 +1,15 @@
+{
+  "name": "Ledger & Lamp Accounting",
+  "description": "Trustworthy navy-and-ledger-green accountancy, with tax, bookkeeping and advisory services, fixed-fee packages and key tax dates.",
+  "tech": "next",
+  "type": "accountant",
+  "style": "ledger",
+  "internal": false,
+  "components": ["support-form"],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": { "strategy": "media" }
+  }
+}

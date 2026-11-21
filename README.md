@@ -58,6 +58,10 @@ values plus `@theme inline` mappings. Keep the hosted form's primary fill dark e
 Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
 reword or remove.
 
+The homepage hero uses `public/accounting-hero.webp` in both themes. The dark theme applies a navy
+tint around the lamp and ledger. When replacing the photo, update its dimensions and alt text in
+`components/home-sections.tsx` and check the crop and tint in `app/tailwind.input.css`.
+
 For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
 in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
 accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
