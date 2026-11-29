@@ -1,5 +1,6 @@
 'use client';
 
+import { mailLink } from '../lib/mail-link';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 import { nextEmbedStatus, type EmbedStatus } from '../lib/embed-status';
@@ -49,7 +50,7 @@ export function JamstacksSupportForm({ siteId, embedUrl, email }: Props) {
     return () => clearInterval(timer);
   }, [status]);
 
-  const mail = <a className="text-link" href={`mailto:${email}`}>{email}</a>;
+  const mail = <a className="text-link" href={mailLink(email)}>{email}</a>;
 
   return (
     <div className="enquiry" data-state={status}>

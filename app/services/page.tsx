@@ -15,8 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Services',
-  description:
-    'Accountancy, tax and advisory services on fixed monthly fees for sole traders, landlords and owner-managed companies across Yorkshire.',
+  description: "Accountancy, tax and advisory services on fixed monthly fees for sole traders, landlords and owner-managed companies across Yorkshire.",
 };
 
 export default function ServicesPage() {

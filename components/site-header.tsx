@@ -5,6 +5,7 @@ import { DarkModeToggle } from 'jamstacks';
 import { Wordmark } from './art/wordmark';
 import { IconMenu, IconClose } from './art/icons';
 import { SiteLink } from './site-link';
+import { practiceName } from '../content/business';
 
 const links = [
   { href: '/services/', label: 'Services' },
@@ -20,7 +21,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 bg-surface">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[5px] border-y border-margin" aria-hidden="true" />
       <div className="wrap flex min-h-[4.75rem] items-center justify-between gap-4">
-        <SiteLink href="/" className="text-ink no-underline" aria-label="Ledger & Lamp Accounting, home">
+        <SiteLink href="/" className="text-ink no-underline" aria-label={`${practiceName}, home`}>
           <Wordmark />
         </SiteLink>
 

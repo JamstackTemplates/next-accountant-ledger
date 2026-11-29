@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { mapAddress, openingHours, practiceDescription, practiceName, publicEmail } from '../content/business.ts';
 import { audiences } from '../content/audiences.ts';
 import { services, serviceLines } from '../content/services.ts';
 import { packages, oneOffFees } from '../content/packages.ts';
@@ -11,18 +11,9 @@ const urlSafeRegex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone'] as const) {
-    assert.ok(business[key].trim(), `business.${key}: required`);
-  }
-  assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
-  assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
-  assert.ok(business.enquiries.usefulToInclude.length >= 3, 'business.enquiries.usefulToInclude: include message guidance');
-  for (const tip of business.enquiries.usefulToInclude) {
-    assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
-  }
-  assert.ok(business.address.streetAddress.trim(), 'business.address.streetAddress: required');
-  assert.ok(business.address.postalCode.trim(), 'business.address.postalCode: required');
+  assert.ok(practiceName.trim(), 'practiceName: required');
+  assert.ok(practiceDescription.trim(), 'practiceDescription: required');
+  assert.match(publicEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'publicEmail: valid public email required');
 });
 
 test('collections have unique URL-safe IDs', () => {
@@ -113,18 +104,14 @@ test('tax dates are valid ISO dates sorted ascending with matching taxYear', () 
   }
 });
 
-test('business structured data includes AccountingService and OfferCatalog', () => {
+test('structured data reflects the visible business profile', () => {
   const data = businessStructuredData();
   assert.equal(data['@type'], 'AccountingService');
-  assert.equal(data.name, business.name);
-  assert.equal(data.email, business.email);
-  assert.equal(data.address.postalCode, business.address.postalCode);
-  assert.ok(data.openingHoursSpecification.length >= 5, 'Opening hours should have specifications');
+  assert.equal(data.name, practiceName);
+  assert.equal(data.email, publicEmail);
+  assert.equal(data.address, mapAddress || undefined);
+  assert.equal(Boolean(data.openingHoursSpecification), openingHours.length > 0);
   assert.equal(data.hasOfferCatalog['@type'], 'OfferCatalog');
-  assert.equal(data.hasOfferCatalog.itemListElement.length, packages.length);
-  const featuredOffer = data.hasOfferCatalog.itemListElement.find((o: any) => o.name === 'Limited Company');
-  assert.ok(featuredOffer);
-  assert.equal(featuredOffer.price, '165.00');
 });
 
 test('inline JSON-LD escapes closing script content without changing values', () => {

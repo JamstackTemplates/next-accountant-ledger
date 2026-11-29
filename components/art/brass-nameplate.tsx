@@ -1,4 +1,13 @@
-import { business } from '../../content/business';
+import type { ReactNode } from 'react';
+
+function Partner({ focus, children }: { focus: string; children: ReactNode }) {
+  return (
+    <li>
+      <span className="block font-serif text-xl text-[#1e1706] [text-shadow:0_1px_0_rgba(255,236,180,.55)]">{children}</span>
+      <span className="block text-sm font-semibold text-[#4d3a10]">{focus}</span>
+    </li>
+  );
+}
 
 /** Engraved brass door plate for the partners. Text is real text, so it reads and translates. */
 export function BrassNameplate({ className = '' }: { className?: string }) {
@@ -13,7 +22,7 @@ export function BrassNameplate({ className = '' }: { className?: string }) {
       <span className={`${screw} right-3 bottom-3 after:-rotate-45`} aria-hidden="true" />
       <div className="border border-[#7a5c1c] px-8 py-8 text-center outline outline-1 outline-offset-[-6px] outline-[#e7c97c]/60 sm:px-12">
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.3em] text-[#4d3a10]">
-          Second floor · Est. {business.founded}
+          Second floor · Est. 2009
         </p>
         <p className="mt-3 font-serif text-3xl leading-tight text-[#1e1706] [text-shadow:0_1px_0_rgba(255,236,180,.55)] sm:text-4xl">
           Ledger &amp; Lamp
@@ -23,12 +32,8 @@ export function BrassNameplate({ className = '' }: { className?: string }) {
         </p>
         <div className="mx-auto my-5 h-[4px] w-24 border-y border-[#7a5c1c]" aria-hidden="true" />
         <ul className="grid gap-4 sm:grid-cols-2">
-          {business.partners.map(p => (
-            <li key={p.name}>
-              <span className="block font-serif text-xl text-[#1e1706] [text-shadow:0_1px_0_rgba(255,236,180,.55)]">{p.name}</span>
-              <span className="block text-sm font-semibold text-[#4d3a10]">{p.focus}</span>
-            </li>
-          ))}
+          <Partner focus="Tax &amp; Compliance">Ruth Calloway</Partner>
+          <Partner focus="Business Advisory &amp; Systems">Owen Pryce</Partner>
         </ul>
       </div>
     </div>

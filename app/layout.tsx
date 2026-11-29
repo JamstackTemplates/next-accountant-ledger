@@ -4,26 +4,26 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
+import { practiceName } from '../content/business';
 import { site } from '../lib/site';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 import './tailwind.input.css';
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.introduction,
+  title: { default: practiceName, template: `%s — ${practiceName}` },
+  description: site.description || undefined,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
-    siteName: business.name,
-    title: business.name,
-    description: site.description || business.introduction,
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Ledger & Lamp Accounting' }],
+    siteName: practiceName,
+    title: practiceName,
+    description: site.description || undefined,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Accounting, tax and advisory illustration' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: business.name,
-    description: site.description || business.introduction,
+    title: practiceName,
+    description: site.description || undefined,
   },
 };
 

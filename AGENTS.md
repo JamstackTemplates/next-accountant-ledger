@@ -25,7 +25,7 @@ for values the site reads programmatically, including contact details and struct
 Document fields and validate IDs, required
 fields, prices, availability and references with item-specific failures. Rename in content and
 site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
-jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
+jamstacks.siteId/cdnUrl and optional provisioningId. Keep the visible office address and hours in `components/practice-details.tsx` as JSX children. The site uses plain contact, map and schedule strings in `content/business.ts` for functional links, map lookup and opening status. Source-only setup fields, hashes and literal matches live in `jamstacks/setup.json`. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

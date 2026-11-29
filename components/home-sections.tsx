@@ -6,7 +6,8 @@ import { IconTick, getServiceIcon } from './art/icons';
 import { OpenBadge } from './open-badge';
 import { FeeNote } from './fee-note';
 import { Arrow } from './ledger';
-import { business } from '../content/business';
+import { openingHours } from '../content/business';
+import { practiceAddress } from './practice-details';
 import { serviceLines, services } from '../content/services';
 import { packages } from '../content/packages';
 import { asset } from '../lib/paths';
@@ -255,21 +256,15 @@ function ThePracticeDoor() {
   return (
     <div className="flex flex-col gap-8 lg:pt-6">
       <BrassNameplate className="lg:-rotate-1" />
-      <div className="grid gap-6 border-t border-gilt/50 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
-        <address className="not-italic">
-          <span className="block font-serif text-xl">{business.address.streetAddress}</span>
-          <span className="block text-muted">
-            {business.address.addressLocality} <span className="tabular">{business.address.postalCode}</span>
-          </span>
-          <span className="mt-2 block text-sm text-gilt">{business.address.landmark}</span>
-        </address>
-        <div className="flex flex-col gap-3 sm:items-end">
-          <OpenBadge hours={business.hours} />
-          <SiteLink href="/contact/" className="entry-link">
-            Directions and map <Arrow />
-          </SiteLink>
+      {(practiceAddress || openingHours.length > 0) && (
+        <div className="grid gap-6 border-t border-gilt/50 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
+          {practiceAddress}
+          <div className="flex flex-col gap-3 sm:items-end">
+            {openingHours.length > 0 && <OpenBadge hours={openingHours} />}
+            {practiceAddress && <SiteLink href="/contact/#visit-heading" className="entry-link">Directions and map <Arrow /></SiteLink>}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

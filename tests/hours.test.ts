@@ -30,9 +30,16 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
 
-import { business } from '../content/business.ts';
+import { openingHours } from '../content/business.ts';
 
-const practiceAt = (isoString: string) => openingLabel(business.hours, business.timeZone, new Date(isoString));
+const londonHours = hours.map(({ day }) => day === 'Saturday' || day === 'Sunday'
+  ? { day }
+  : { day, opens: '08:30', closes: day === 'Friday' ? '16:00' : '17:30' });
+const practiceAt = (isoString: string) => openingLabel(londonHours, 'Europe/London', new Date(isoString));
+
+test('the configured practice hours form a valid schedule when supplied', () => {
+  if (openingHours.length) assert.doesNotThrow(() => validateHours(openingHours));
+});
 
 test('practice opening hours for Friday 15:59/16:00, Monday 08:29/08:30, and DST transitions', () => {
   // Friday 2026-11-20 (GMT): closes at 16:00

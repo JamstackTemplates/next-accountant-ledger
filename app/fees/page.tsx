@@ -8,8 +8,7 @@ import { ClosingStrip } from '../../components/services-sections';
 
 export const metadata: Metadata = {
   title: 'Fixed fees',
-  description:
-    'Fixed monthly fee packages and one-off fees for sole traders, landlords and limited companies in York. Prices exclude VAT at 20%.',
+  description: "Fixed monthly fee packages and one-off fees for sole traders, landlords and limited companies in York. Prices exclude VAT at 20%.",
 };
 
 export default function FeesPage() {

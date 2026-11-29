@@ -83,7 +83,7 @@ test('owner edit simulation: package price change cascades to schema and formatt
   const pkg = packages.find(p => p.id === 'limited-company');
   assert.ok(pkg);
   const data = businessStructuredData();
-  const offer = data.hasOfferCatalog.itemListElement.find((o: any) => o.name === 'Limited Company');
+  const offer = data.hasOfferCatalog.itemListElement.find(o => o.name === 'Limited Company');
   assert.ok(offer);
-  assert.equal((offer as any).price, (pkg.pricePence / 100).toFixed(2));
+  assert.equal(offer.price, (pkg.pricePence / 100).toFixed(2));
 });

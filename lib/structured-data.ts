@@ -1,4 +1,4 @@
-import { business } from '../content/business.ts';
+import { mapAddress, openingHours, practiceDescription, practiceName, publicEmail, publicPhone, serviceArea } from '../content/business.ts';
 import { packages } from '../content/packages.ts';
 import { absoluteUrl } from './paths.ts';
 
@@ -7,7 +7,7 @@ export function businessStructuredData() {
   const url = absoluteUrl('/');
   const feesUrl = absoluteUrl('/fees/');
 
-  const openingHoursSpecification = business.hours
+  const openingHoursSpecification = openingHours
     .filter(h => h.opens && h.closes)
     .map(h => ({
       '@type': 'OpeningHoursSpecification',
@@ -40,18 +40,13 @@ export function businessStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'AccountingService',
-    name: business.name,
-    description: business.introduction,
-    email: business.email,
-    telephone: business.phone,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.streetAddress,
-      addressLocality: business.address.addressLocality,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.addressCountry,
-    },
-    openingHoursSpecification,
+    name: practiceName,
+    description: practiceDescription,
+    email: publicEmail,
+    ...(publicPhone ? { telephone: publicPhone } : {}),
+    ...(serviceArea ? { areaServed: serviceArea } : {}),
+    ...(mapAddress ? { address: mapAddress } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     hasOfferCatalog: offerCatalog,
     ...(url ? { url } : {}),
   };

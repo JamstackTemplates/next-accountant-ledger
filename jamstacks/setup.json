@@ -1,0 +1,646 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your practice in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The area you serve, such as Yorkshire."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "GB"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/contact/page.tsx": "e6034dbe166b565ac77ff7cba1b682176b049ed424158710c045f1e59c961929",
+    "app/fees/page.tsx": "63c59f239c486f3c5c163267cf07cc542a4835e859fec3dfd33fb7e7197273fb",
+    "app/page.tsx": "00daebf2523822f7726ae0fd1bcb9c5806bce9c77f827bde8c2d5e4867745d80",
+    "app/services/page.tsx": "215dc56304106e1cfbef95e58f8dd806c6cba5c33ce0df73e4b11a069ab50025",
+    "components/art/brass-nameplate.tsx": "d95ac708658b73f5dcc0fcf9143772c8ccf8b59402d09d49277575c153a5d06c",
+    "components/art/wordmark.tsx": "905d40d663f3b7e30c5da7c10f36b00199228408f747a632bb3005407e26b3a7",
+    "components/fees-sections.tsx": "7e1bef01a2777511ba906e02902577ebe7b8cf5bb8afbc350f75e64453cc4c43",
+    "components/practice-details.tsx": "5393a26035dbbb6fa266c6d004420ad732c55203e10a546864736512716d4105",
+    "components/site-footer.tsx": "17bfbe2a17747ada4fddc35602bc625460835f3794c100bb7ef1d79056307d60",
+    "content/business.ts": "9a4dc8e2553a38a7533b5c086aea67b5cf465d60f589a384784e349f5c543a20",
+    "site.config.json": "366a080a1fba954dd829d31a310f0838f52b8f4975aaf89d1e50d4d7572d0e63"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "introduction": {
+      "file": "app/page.tsx",
+      "find": "We're a York practice keeping the books, tax returns and payroll of 400-odd sole traders, landlords and small companies. You'll know your fee before we start and your deadlines before they arrive.",
+      "format": "jsxText"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-accountant-ledger.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"01632 960 418\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Yorkshire\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Second floor, 21 High Petergate, York, YO1 7EN, GB\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Th 08:30–17:30; Fr 08:30–16:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Th (?<weekday>[^;]+); Fr (?<friday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "friday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/art/wordmark.tsx",
+      "find": "Ledger <span className=\"text-primary-ink\">&amp;</span> Lamp",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/art/brass-nameplate.tsx",
+      "find": "Ledger &amp; Lamp",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "Ledger &amp; Lamp",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/fees-sections.tsx",
+      "find": "Ledger &amp; Lamp",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "York · Est. 2009",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "suffix": " · Est. 2009",
+      "empty": "Est. 2009"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/fees-sections.tsx",
+      "find": " · York",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": " · "
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": "Fixed-fee accountants and tax advisers on High Petergate, York, since 2009.",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Fixed-fee accountants and tax advisers in ",
+      "suffix": ", since 2009.",
+      "empty": "Fixed-fee accountants and tax advisers since 2009."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "Answered by the team in York during office hours.",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": "Answered by the team in ",
+      "suffix": " during office hours.",
+      "empty": "Answered during office hours."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "years on High Petergate",
+      "replace": "years in practice"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/art/brass-nameplate.tsx",
+      "find": "Second floor · ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "            <p className=\"mt-5 text-lg text-muted\">From York station, cross Lendal Bridge and follow Museum Street to Petergate; about 12 minutes on foot. We're two minutes' walk from the west front of York Minster.</p>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Ruth Calloway and Owen Pryce opened the office on High Petergate in 2009. We keep our client list at around 400 businesses across North Yorkshire, so you always speak to someone who understands your trade.",
+      "replace": "Ruth Calloway and Owen Pryce opened the practice in 2009. We keep our client list at around 400 businesses, so you always speak to someone who understands your trade."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "clients across Yorkshire",
+      "format": "jsxText",
+      "fromField": "serviceArea",
+      "prefix": "clients across ",
+      "empty": "clients"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/services/page.tsx",
+      "find": "Owner-managed businesses across Yorkshire",
+      "format": "jsxText",
+      "fromField": "serviceArea",
+      "prefix": "Owner-managed businesses across ",
+      "empty": "Owner-managed businesses"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/services/page.tsx",
+      "find": "\"Accountancy, tax and advisory services on fixed monthly fees for sole traders, landlords and owner-managed companies across Yorkshire.\"",
+      "format": "tsValue",
+      "fromField": "serviceArea",
+      "prefix": "Accountancy, tax and advisory services on fixed monthly fees for sole traders, landlords and owner-managed companies across ",
+      "suffix": ".",
+      "empty": "Accountancy, tax and advisory services on fixed monthly fees for sole traders, landlords and owner-managed companies."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/fees/page.tsx",
+      "find": " in York",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "We're a York practice keeping the books, tax returns and payroll of 400-odd sole traders, landlords and small companies. You'll know your fee before we start and your deadlines before they arrive.",
+      "format": "jsxText",
+      "replace": "We're a practice keeping the books, tax returns and payroll of 400-odd sole traders, landlords and small companies. You'll know your fee before we start and your deadlines before they arrive."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "site.config.json",
+      "property": "description",
+      "find": " in York",
+      "replace": ""
+    },
+    {
+      "file": "components/practice-details.tsx",
+      "find": "(\n  <OfficeAddress>\n    <AddressLine>Second floor, 21 High Petergate</AddressLine>\n    <AddressLine>York YO1 7EN</AddressLine>\n    <AddressNote>Two minutes' walk from the west front of York Minster.</AddressNote>\n  </OfficeAddress>\n)",
+      "whenChanged": [
+        "address"
+      ],
+      "project": {
+        "parts": [
+          "(\n  <OfficeAddress>\n    <AddressLine>",
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "</AddressLine>\n    <AddressLine>",
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode"
+            ],
+            "separator": " "
+          },
+          "</AddressLine>\n  </OfficeAddress>\n)"
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "file": "components/practice-details.tsx",
+      "find": "(\n  <BusinessHours>\n    <HoursRow days=\"Monday–Thursday\">08:30–17:30</HoursRow>\n    <HoursRow days=\"Friday\">08:30–16:00</HoursRow>\n    <HoursRow days=\"Saturday–Sunday\">Closed</HoursRow>\n  </BusinessHours>\n)",
+      "whenChanged": [
+        "hours"
+      ],
+      "project": {
+        "parts": [
+          "(\n  <BusinessHours>\n",
+          "    <HoursRow days=\"Monday\">",
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Tuesday\">",
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Wednesday\">",
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Thursday\">",
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Friday\">",
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Saturday\">",
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "    <HoursRow days=\"Sunday\">",
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "empty": "Closed"
+          },
+          "</HoursRow>\n",
+          "  </BusinessHours>\n)"
+        ],
+        "unlessEmpty": [
+          "hours.monday",
+          "hours.tuesday",
+          "hours.wednesday",
+          "hours.thursday",
+          "hours.friday",
+          "hours.saturday",
+          "hours.sunday"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "file": "app/contact/page.tsx",
+      "find": ", Second floor, 21 High Petergate",
+      "format": "jsxText",
+      "whenChanged": [
+        "address"
+      ],
+      "fromField": "address.streetAddress",
+      "prefix": ", "
+    },
+    {
+      "file": "app/contact/page.tsx",
+      "find": "              Second floor, 21 High Petergate",
+      "format": "jsxText",
+      "whenChanged": [
+        "address"
+      ],
+      "fromField": "address.streetAddress",
+      "prefix": "              "
+    }
+  ]
+}

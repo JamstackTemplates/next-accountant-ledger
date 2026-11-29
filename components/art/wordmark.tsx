@@ -1,6 +1,6 @@
 import { ART } from './bankers-lamp';
 
-/** "Ledger & Lamp" in Young Serif with the lamp shade as the badge. */
+/** The practice name in Young Serif with the lamp shade as the badge. */
 export function Wordmark({ className = '', size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
   const big = size === 'lg';
   return (
@@ -13,7 +13,7 @@ export function Wordmark({ className = '', size = 'md' }: { className?: string; 
         <path d="M5 18 C12 19.5 22 19.5 29 18" stroke="var(--glow)" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M17 17 v6 M11 24.5 h12" stroke={ART.brass} strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className={`font-serif tracking-tight whitespace-nowrap ${big ? 'text-4xl sm:text-5xl' : 'text-[1.4rem] sm:text-[1.6rem]'}`}>
+      <span className={`font-serif tracking-tight wrap-anywhere ${big ? 'text-4xl sm:text-5xl' : 'text-[1.4rem] sm:text-[1.6rem]'}`}>
         Ledger <span className="text-primary-ink">&amp;</span> Lamp
       </span>
     </span>

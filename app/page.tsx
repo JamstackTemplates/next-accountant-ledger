@@ -9,7 +9,8 @@ import {
 } from '../components/home-sections';
 import { TaxDateLampBand } from '../components/tax-date-lamp';
 import { SectionHead, Arrow } from '../components/ledger';
-import { business } from '../content/business';
+import { publicEmail } from '../content/business';
+import { mailLink } from '../lib/mail-link';
 import { packages, formatPounds } from '../content/packages';
 
 const lowestFee = formatPounds(Math.min(...packages.map(p => p.pricePence)));
@@ -23,10 +24,7 @@ export default function HomePage() {
           <Hero.Heading>
             Fixed fees. Filed on time. No surprises in <span className="double-under">January.</span>
           </Hero.Heading>
-          <Hero.Introduction>
-            We're a York practice keeping the books, tax returns and payroll of 400-odd sole traders, landlords
-            and small companies. You'll know your fee before we start and your deadlines before they arrive.
-          </Hero.Introduction>
+          <Hero.Introduction>We're a York practice keeping the books, tax returns and payroll of 400-odd sole traders, landlords and small companies. You'll know your fee before we start and your deadlines before they arrive.</Hero.Introduction>
           <Hero.Actions>
             <SiteLink href="/contact/" className="button">
               Ask for a fixed-fee quote
@@ -100,11 +98,7 @@ export default function HomePage() {
       <ThePractice>
         <div>
           <ThePractice.Story eyebrow="The practice" title="A small team that knows your numbers">
-            <p>
-              Ruth Calloway and Owen Pryce opened the office on High Petergate in 2009. We keep our client list at
-              around 400 businesses across North Yorkshire, so you always speak to someone who understands your
-              trade.
-            </p>
+            <p>Ruth Calloway and Owen Pryce opened the office on High Petergate in 2009. We keep our client list at around 400 businesses across North Yorkshire, so you always speak to someone who understands your trade.</p>
             <p>
               Whether you're untangling years of shoebox receipts, incorporating a growing business or preparing
               for quarterly Making Tax Digital updates, we handle the compliance so you can run your business.
@@ -130,8 +124,8 @@ export default function HomePage() {
           <SiteLink href="/contact/" className="button">
             Ask for a fixed-fee quote
           </SiteLink>
-          <a href={`mailto:${business.email}`} className="text-link break-all">
-            {business.email}
+          <a href={mailLink(publicEmail)} className="text-link break-all">
+            {publicEmail}
           </a>
         </div>
       </ClosingNote>

@@ -168,3 +168,9 @@ choose licensed fonts; verify both themes/base-path/embed states; create a neutr
 from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
 confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
 link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+
+## Personalizing the accountant template
+
+The template contains ordinary JSX copy. Edit the address lines and opening-hours rows in `components/practice-details.tsx` and the corresponding map and opening-status strings in `content/business.ts`. Jamstacks prefills the setup form from the reviewed source and updates both when those answers change. To omit an office or schedule after handoff, set its shared JSX export to `null` and clear its map or schedule string. After provisioning the static build uses the rewritten files and the source-only `jamstacks/` folder has been removed.
+
+The gallery and generated websites use the same pages and components. Sample services, prices, practice history and partner details are editable starter content. The accounting guidance and calendar are for UK practices.

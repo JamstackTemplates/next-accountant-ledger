@@ -55,10 +55,10 @@ const svg = `
 
   <!-- Wordmark in Young Serif -->
   <text x="600" y="320" font-family="Young Serif, Georgia, serif" font-size="64" font-weight="bold" fill="#fbf8f0" text-anchor="middle" letter-spacing="-1">
-    Ledger &amp; Lamp
+    Accountancy
   </text>
   <text x="600" y="365" font-family="Source Sans 3, sans-serif" font-size="20" font-weight="600" fill="#d9b65c" text-anchor="middle" letter-spacing="4">
-    ACCOUNTANTS &amp; TAX ADVISERS · YORK
+    TAX · BOOKKEEPING · ADVISORY
   </text>
 
   <!-- Ledger paper strip reading "Fixed fees · Filed on time" -->
@@ -72,10 +72,10 @@ const svg = `
     <line x1="49" y1="0" x2="49" y2="90" stroke="#b23a32" stroke-width="1.2"/>
     <!-- Content text -->
     <text x="65" y="48" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="bold" fill="#16213a">
-      Fixed fees · Filed on time · No surprises
+      Accounts, tax and guidance
     </text>
     <text x="65" y="76" font-family="Source Sans 3, sans-serif" font-size="14" fill="#4f5a6e">
-      Fixed monthly packages for sole traders, landlords and limited companies
+      Accounting services for businesses and individuals
     </text>
   </g>
 </svg>
