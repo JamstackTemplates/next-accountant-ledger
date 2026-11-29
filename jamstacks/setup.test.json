@@ -1,0 +1,28 @@
+{
+  "domain": "harbor-accounting.example",
+  "values": {
+    "name": "Harbor & Finch Chartered Accountants",
+    "timeZone": "America/New_York",
+    "description": "Fixed-fee tax planning, bookkeeping, and advisory for growing businesses across Greater Boston.",
+    "introduction": "We help founders and small business owners keep clean books, stay ahead of tax deadlines, and make confident financial decisions year-round.",
+    "email": "hello@harbor-accounting.example",
+    "phone": "+1 617 555 0194",
+    "serviceArea": "Greater Boston & New England",
+    "address": {
+      "streetAddress": "420 Congress Street, Suite 310",
+      "addressLocality": "Boston",
+      "addressRegion": "MA",
+      "postalCode": "02210",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "08:30–17:30",
+      "tuesday": "08:30–17:30",
+      "wednesday": "08:30–17:30",
+      "thursday": "08:30–17:30",
+      "friday": "08:30–16:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}
